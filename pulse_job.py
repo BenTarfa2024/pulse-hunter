@@ -17,6 +17,9 @@ import urllib.parse
 from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+NET_EXPL = {"eth": "https://etherscan.io", "base": "https://basescan.org", "arbitrum": "https://arbiscan.io",
+            "optimism": "https://optimistic.etherscan.io", "polygon_pos": "https://polygonscan.com",
+            "bsc": "https://bscscan.com", "avax": "https://snowtrace.io"}
 
 
 def get(url, timeout=30):
@@ -80,7 +83,18 @@ def pools(net, min_reserve, top):
     summary("\n".join(md))
     big = [r for r in rows if r["reserve_usd"] >= 1000000]
     if big:
-        send_tg("🔥 📋 عقد بانتظار التدقيق — تجمّع جديد ضخم على %s: %s" % (net, " · ".join("%s ($%s)" % (r["name"], r["reserve_usd"]) for r in big[:5])))
+        lines = ["🔥 عقد بانتظار التدقيق — أولوية قصوى", "━━━━━━━━━━━━━━"]
+        ex = NET_EXPL.get(net, "")
+        for r in big[:5]:
+            lines.append("🏦 العقد: %s" % r["pool"])
+            lines.append("📛 الاسم: %s" % r["name"])
+            lines.append("🌐 الشبكة: %s | 💧 السيولة: $%s" % (net, r["reserve_usd"]))
+            lines.append("🕒 الإنشاء: %s" % r.get("created"))
+            if ex:
+                lines.append("🔗 %s/address/%s" % (ex, r["pool"]))
+            lines.append("💰 الربح المتوقع: غير مقدَّر — عقد جديد يحتاج تدقيق")
+            lines.append("")
+        send_tg("\n".join(lines).strip())
     return rows
 
 
@@ -105,7 +119,16 @@ def protocols(min_tvl, days, top):
     summary("\n".join(md))
     bigp = [r for r in rows if r["tvl"] >= 5000000]
     if bigp:
-        send_tg("🔥 📋 بروتوكول جديد بانتظار التدقيق: " + " · ".join("%s ($%s)" % (r["name"], r["tvl"]) for r in bigp[:5]))
+        lines = ["🔥 بروتوكول جديد بانتظار التدقيق — أولوية قصوى", "━━━━━━━━━━━━━━"]
+        for r in bigp[:5]:
+            lines.append("📛 %s (%s)" % (r["name"], r.get("slug")))
+            lines.append("🏷️ الفئة: %s | 💧 TVL: $%s" % (r.get("category"), r["tvl"]))
+            lines.append("🌐 السلاسل: %s" % (",".join((r.get("chains") or [])[:4])))
+            if r.get("address"):
+                lines.append("🏦 العقد: %s" % r["address"])
+            lines.append("💰 الربح المتوقع: غير مقدَّر — بروتوكول جديد")
+            lines.append("")
+        send_tg("\n".join(lines).strip())
     return rows
 
 

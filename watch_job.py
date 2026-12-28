@@ -94,9 +94,17 @@ def depeg():
             flagged += 1
         md.append("| %s %s%s | %.5f | %+.3f%% |" % (sym, k.split(":")[1][:10], mark, p, (p - 1) * 100))
     emit("\n".join(md))
-    big = [(sym, p) for d, k, sym, p in rows if d > 0.05]
+    big = [(sym, p, k) for d, k, sym, p in rows if d > 0.05]
     if big:
-        send_tg("🔥 🚨 انحراف حاد لعملة مستقرة: " + " · ".join("%s %.5f" % (s, p) for s, p in big[:5]))
+        lines = ["🔥 انحراف حاد لعملة مستقرة — أولوية قصوى", "━━━━━━━━━━━━━━"]
+        for sym, p, k in big[:5]:
+            ch, addr = k.split(":", 1)
+            lines.append("💵 العملة: %s" % sym)
+            lines.append("💲 السعر: %.5f (الانحراف %+.2f%%)" % (p, (p - 1) * 100))
+            lines.append("🌐 الشبكة: %s | 🏦 العقد: %s" % (ch, addr))
+            lines.append("💰 الربح المتوقع: تحذير خسارة محتملة")
+            lines.append("")
+        send_tg("\n".join(lines).strip())
 
 
 def watchlist():
