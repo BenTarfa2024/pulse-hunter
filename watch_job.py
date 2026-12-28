@@ -31,7 +31,7 @@ def emit(md):
         open(p, "a", encoding="utf-8").write(md + "\n")
 
 
-TG_ENABLED = True  # restored: full visibility feed
+TG_ENABLED = False  # routine TG alerts disabled (user request)
 
 
 def send_tg(text):
