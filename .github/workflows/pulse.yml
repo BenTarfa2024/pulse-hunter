@@ -1,7 +1,7 @@
 name: pulse
 on:
   schedule:
-    - cron: "*/10 * * * *"      # every 10 min (GitHub minimum is 5)
+    - cron: "*/5 * * * *"      # every 10 min (GitHub minimum is 5)
   workflow_dispatch:
 
 permissions:
