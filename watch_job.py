@@ -94,9 +94,9 @@ def depeg():
             flagged += 1
         md.append("| %s %s%s | %.5f | %+.3f%% |" % (sym, k.split(":")[1][:10], mark, p, (p - 1) * 100))
     emit("\n".join(md))
-    big = [(sym, p) for d, k, sym, p in rows if d > 0.02]
+    big = [(sym, p) for d, k, sym, p in rows if d > 0.05]
     if big:
-        send_tg("⚠️ انحراف عملة مستقرة: " + " · ".join("%s %.5f" % (s, p) for s, p in big[:5]))
+        send_tg("🚨 انحراف حاد لعملة مستقرة: " + " · ".join("%s %.5f" % (s, p) for s, p in big[:5]))
 
 
 def watchlist():

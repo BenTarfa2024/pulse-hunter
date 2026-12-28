@@ -78,9 +78,9 @@ def pools(net, min_reserve, top):
         md.append("| `%s` | %s | %s | %s |" % (r["pool"], r["name"], r["reserve_usd"], r["created"]))
     print("\n".join(md))
     summary("\n".join(md))
-    big = [r for r in rows if r["reserve_usd"] >= 150000]
+    big = [r for r in rows if r["reserve_usd"] >= 1000000]
     if big:
-        send_tg("🆕 تجمّعات جديدة على %s: %s" % (net, " · ".join("%s ($%s)" % (r["name"], r["reserve_usd"]) for r in big[:5])))
+        send_tg("📋 عقد بانتظار التدقيق — تجمّع جديد ضخم على %s: %s" % (net, " · ".join("%s ($%s)" % (r["name"], r["reserve_usd"]) for r in big[:5])))
     return rows
 
 
@@ -103,9 +103,9 @@ def protocols(min_tvl, days, top):
         md.append("| %s | %s | %s | %s | %s | %s |" % (r["name"], r["slug"], r["tvl"], r["category"], ",".join((r["chains"] or [])[:4]), r["address"]))
     print("\n".join(md))
     summary("\n".join(md))
-    bigp = [r for r in rows if r["tvl"] >= 1000000]
+    bigp = [r for r in rows if r["tvl"] >= 5000000]
     if bigp:
-        send_tg("🆕 بروتوكولات جديدة: " + " · ".join("%s ($%s)" % (r["name"], r["tvl"]) for r in bigp[:5]))
+        send_tg("📋 بروتوكول جديد بانتظار التدقيق: " + " · ".join("%s ($%s)" % (r["name"], r["tvl"]) for r in bigp[:5]))
     return rows
 
 
