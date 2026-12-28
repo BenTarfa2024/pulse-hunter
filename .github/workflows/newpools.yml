@@ -1,0 +1,28 @@
+name: newpools
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # every 10 min
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  newpools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        chain: [ethereum, base, arbitrum, optimism, polygon, bsc, avalanche]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet eth-abi eth-utils
+      - run: python newpool_ci.py --chain ${{ matrix.chain }} --blocks 400
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
