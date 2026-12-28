@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python remote_ci/pulse_job.py --network ${{ matrix.network }} --min-reserve 50000 --top 8
+      - run: python pulse_job.py --network ${{ matrix.network }} --min-reserve 50000 --top 8
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python remote_ci/pulse_job.py --protocols --min-tvl 200000 --days 5 --top 10
+      - run: python pulse_job.py --protocols --min-tvl 200000 --days 5 --top 10
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
