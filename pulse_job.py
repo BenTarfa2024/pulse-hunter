@@ -24,7 +24,7 @@ NET_EXPL = {"eth": "https://etherscan.io", "base": "https://basescan.org", "arbi
 
 def get(url, timeout=30):
     last = None
-    for i in range(4):
+    for i in range(7):
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -33,7 +33,7 @@ def get(url, timeout=30):
             last = e
             msg = str(e)
             if "429" in msg or "Too Many" in msg or "timed out" in msg:
-                time.sleep(5 + i * 5)
+                time.sleep(8 + i * 8)
                 continue
             raise
     raise last
