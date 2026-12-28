@@ -69,6 +69,8 @@ def main():
             out = gh(["run", "list", "-R", REPO, "--limit", "30", "--json",
                       "databaseId,name,displayTitle,workflowName,status,conclusion,createdAt,event"])
             runs = json.loads(out or "[]")
+            ALLOW = {"pulse", "newpools", "arb", "hacks", "watch"}  # session A only (B lives in hunter-ops-b)
+            runs = [x for x in runs if (x.get("workflowName") or x.get("name")) in ALLOW]
         except Exception as e:
             log("ERR run-list %s" % str(e)[:120])
             time.sleep(INTERVAL)
