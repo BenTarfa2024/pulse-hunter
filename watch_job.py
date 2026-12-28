@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 
 UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
@@ -30,13 +31,24 @@ def emit(md):
         open(p, "a", encoding="utf-8").write(md + "\n")
 
 
+def send_tg(text):
+    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat = os.environ.get("TELEGRAM_CHAT_ID")
+    if not tok or not chat:
+        return
+    try:
+        data = urllib.parse.urlencode({"chat_id": chat, "text": text[:3900]}).encode()
+        urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % tok, data=data), timeout=15).read()
+    except Exception as e:
+        print("tg err", str(e)[:120])
+
+
 # DefiLlama coins ids (chain:address)
 STABLES = [
     "ethereum:0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",   # USDC
     "ethereum:0xdAC17F958D2ee523a2206206994597C13D831ec7",   # USDT
     "ethereum:0x6B175474E89094C44Da98b954EedeAC495271d0F",   # DAI
     "ethereum:0x4c9EDD5852cd905f086C759E8383e09bff1E68B3",   # USDe
-    "ethereum:0x9D39A5DE30e57443BfF2A8307A4256c8797A3497",   # sUSDe
     "ethereum:0x853d955aCEf822Db058eb8505911ED77F175b99e",   # FRAX
     "ethereum:0xf939E0A03FB07F59A73314E73794Be0E57ac1b4E",   # crvUSD
     "ethereum:0x40D16FC0246aD3160Ccc09B8D0D3A2cD28aE6C2f",   # GHO
@@ -82,6 +94,9 @@ def depeg():
             flagged += 1
         md.append("| %s %s%s | %.5f | %+.3f%% |" % (sym, k.split(":")[1][:10], mark, p, (p - 1) * 100))
     emit("\n".join(md))
+    big = [(sym, p) for d, k, sym, p in rows if d > 0.02]
+    if big:
+        send_tg("⚠️ انحراف عملة مستقرة: " + " · ".join("%s %.5f" % (s, p) for s, p in big[:5]))
 
 
 def watchlist():
