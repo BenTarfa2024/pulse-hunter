@@ -20,9 +20,20 @@ UA = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
 
 
 def get(url, timeout=30):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode("utf-8", "replace"))
+    last = None
+    for i in range(4):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8", "replace"))
+        except Exception as e:
+            last = e
+            msg = str(e)
+            if "429" in msg or "Too Many" in msg or "timed out" in msg:
+                time.sleep(5 + i * 5)
+                continue
+            raise
+    raise last
 
 
 def send_tg(text):

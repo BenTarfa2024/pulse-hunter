@@ -54,7 +54,8 @@ def save(st):
 
 def gh(args, timeout=90):
     try:
-        r = subprocess.run([GH] + args, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run([GH] + args, capture_output=True, text=True, timeout=timeout,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         return r.stdout or ""
     except Exception as e:
         return ""
