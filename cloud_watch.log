@@ -1,0 +1,11 @@
+[2026-12-28T12:28:56Z] cloud_watch start (repo=BenTarfa2024/pulse-hunter interval=120s)
+[2026-12-28T12:28:59Z] FAILURE newpools run 52294842506 :: newpools (arbitrum)	Run python newpool_ci.py --chain arbitrum --blocks 400	2026-12-28T12:28:01.7815931Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib | newpools (arbitrum)	Run python 
+[2026-12-28T12:28:59Z] ok approvals run 52294692329 (success)
+[2026-12-28T12:28:59Z] ok upgrade_watch run 52294684449 (success)
+[2026-12-28T12:28:59Z] ok sourcify_new run 52294676974 (success)
+[2026-12-28T12:28:59Z] ok watchlist run 52294668451 (success)
+[2026-12-28T12:28:59Z] ok hacks run 52293914895 (success)
+[2026-12-28T12:29:01Z] FAILURE newpools run 52293909013 :: newpools (ethereum)	Run python newpool_ci.py --chain ethereum --blocks 400	2026-12-28T12:22:25.7399285Z     logs = rpc(url, "eth_getLogs", [{"fromBlock": hex(start), "toBlock": hex(latest), "address":
+[2026-12-28T12:29:01Z] ok arb run 52293681793 (success)
+[2026-12-28T12:29:02Z] FAILURE newpools run 52293675327 :: newpools (polygon)	Run python newpool_ci.py --chain polygon --blocks 400	2026-12-28T12:20:45.4570635Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^ | newpools (polygon)	Run python newpool_ci.py --chain polygo
+[2026-12-28T12:29:02Z] ok pulse run 52290469185 (success)

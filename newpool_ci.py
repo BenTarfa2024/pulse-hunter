@@ -136,12 +136,22 @@ def main():
     facts = [v[2] for v in cfg["venues"]]
     topics0 = list(dict.fromkeys(v[1] for v in cfg["venues"]))
     logs = None
+    CH = 50  # chunk the range: several public RPCs cap eth_getLogs range/result size
     for u in [url] + [x for x in cfg["rpcs"] if x != url]:
-        try:
-            logs = rpc(u, "eth_getLogs", [{"fromBlock": hex(start), "toBlock": hex(end), "address": facts, "topics": [topics0]}], timeout=40) or []
+        acc = []
+        ok = True
+        lo = start
+        while lo <= end:
+            hi = min(end, lo + CH - 1)
+            try:
+                acc.extend(rpc(u, "eth_getLogs", [{"fromBlock": hex(lo), "toBlock": hex(hi), "address": facts, "topics": [topics0]}], timeout=40) or [])
+            except Exception:
+                ok = False
+                break
+            lo = hi + 1
+        if ok:
+            logs = acc
             break
-        except Exception:
-            logs = None
     if logs is None:
         print("getLogs failed on all rpcs for", a.chain); return 1
     vby = {v[2].lower(): v for v in cfg["venues"]}
