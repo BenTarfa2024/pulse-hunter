@@ -37,6 +37,9 @@ QUOTES = {
             "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": "USDC"},
     "avalanche": {"0xb31f66aa3c1e785363f0875a1b74e27b85fd66c7": "WAVAX", "0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e": "USDC",
                   "0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7": "USDT"},
+    "ink": {"0x4200000000000000000000000000000000000006": "WETH"},
+    "unichain": {"0x4200000000000000000000000000000000000006": "WETH",
+                 "0x078d782b760474a361dda0af3839290b0ef57ad6": "USDC"},
 }
 
 CHAINS = {
@@ -71,6 +74,11 @@ CHAINS = {
     "avalanche": {"id": 43114, "rpcs": ["https://avalanche-c-chain-rpc.publicnode.com", "https://avalanche.drpc.org"], "venues": [
         ("joe", T_PAIR, "0x9Ad6C38BE94206cA50bb0d90783181662f0Cfa10"),
         ("pangolin", T_PAIR, "0xefa94DE7a4656D787667C749f7E1223D71E9FD88")]},
+    "ink": {"id": 57073, "rpcs": ["https://rpc-gel.inkonchain.com", "https://ink.drpc.org"], "venues": [
+        ("uni3", T_POOL3, "0x1F98431c8aD98523631AE4a59f267346ea31F984")]},
+    "unichain": {"id": 130, "rpcs": ["https://mainnet.unichain.org", "https://unichain-rpc.publicnode.com"], "venues": [
+        ("uni3", T_POOL3, "0x1F98431c8aD98523631AE4a59f267346ea31F984"),
+        ("uni4", T_V4, V4_MGR)]},
 }
 
 
