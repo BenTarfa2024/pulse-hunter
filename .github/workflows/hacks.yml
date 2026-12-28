@@ -1,0 +1,16 @@
+name: hacks
+on:
+  schedule:
+    - cron: "*/30 * * * *"      # every 30 min
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hacks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python hacks_job.py 3
