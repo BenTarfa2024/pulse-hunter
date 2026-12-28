@@ -51,7 +51,7 @@ CHAINS = {
         ("uni3", T_POOL3, "0x33128a8fC17869897dcE68Ed026d694621f6FDfD"),
         ("aero", T_AERO, "0x420DD381b31aEf6683db6B902084cB0FFECe40Da"),
         ("uni4", T_V4, V4_MGR)]},
-    "arbitrum": {"id": 42161, "rpcs": ["https://arbitrum.publicnode.com", "https://arbitrum.drpc.org"], "venues": [
+    "arbitrum": {"id": 42161, "rpcs": ["https://arb1.arbitrum.io/rpc", "https://arbitrum.drpc.org", "https://arbitrum.publicnode.com"], "venues": [
         ("uni2", T_PAIR, "0xf1D7CC64Fb4452F05c498126312eBE29f30Fbcf9"),
         ("sushi2", T_PAIR, "0xc35DADB65012eC5796536bD9864eD8773aBc74C4"),
         ("uni3", T_POOL3, "0x1F98431c8aD98523631AE4a59f267346ea31F984"),
