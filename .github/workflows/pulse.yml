@@ -1,0 +1,37 @@
+name: pulse
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # every 10 min (GitHub minimum is 5)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        network: [eth, base, arbitrum, optimism, polygon_pos, bsc, avax]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python remote_ci/pulse_job.py --network ${{ matrix.network }} --min-reserve 50000 --top 8
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+  protocols:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python remote_ci/pulse_job.py --protocols --min-tvl 200000 --days 5 --top 10
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
