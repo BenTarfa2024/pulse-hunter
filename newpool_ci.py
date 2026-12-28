@@ -120,14 +120,30 @@ def main():
     ap.add_argument("--blocks", type=int, default=300)
     a = ap.parse_args()
     cfg = CHAINS[a.chain]
-    url = pick(cfg)
-    if not url:
+    latest = None
+    url = None
+    for u in cfg["rpcs"]:
+        try:
+            latest = int(rpc(u, "eth_blockNumber", []), 16)
+            url = u
+            break
+        except Exception:
+            continue
+    if latest is None:
         print("no rpc for", a.chain); return 1
-    latest = int(rpc(url, "eth_blockNumber", []), 16)
-    start = latest - a.blocks
+    start = latest - a.blocks - 3
+    end = latest - 3
     facts = [v[2] for v in cfg["venues"]]
     topics0 = list(dict.fromkeys(v[1] for v in cfg["venues"]))
-    logs = rpc(url, "eth_getLogs", [{"fromBlock": hex(start), "toBlock": hex(latest), "address": facts, "topics": [topics0]}], timeout=40) or []
+    logs = None
+    for u in [url] + [x for x in cfg["rpcs"] if x != url]:
+        try:
+            logs = rpc(u, "eth_getLogs", [{"fromBlock": hex(start), "toBlock": hex(end), "address": facts, "topics": [topics0]}], timeout=40) or []
+            break
+        except Exception:
+            logs = None
+    if logs is None:
+        print("getLogs failed on all rpcs for", a.chain); return 1
     vby = {v[2].lower(): v for v in cfg["venues"]}
     q = QUOTES[a.chain]
     rows = []
@@ -163,7 +179,7 @@ def main():
         except Exception:
             continue
     rows.sort(key=lambda x: -x[2])
-    print("## %s: %d new pools in blocks %d..%d (showing %d)" % (a.chain, len(rows), start, latest, min(len(rows), 40)))
+    print("## %s: %d new pools in blocks %d..%d (showing %d)" % (a.chain, len(rows), start, end, min(len(rows), 40)))
     print("| venue | block | pair | pool |")
     print("|---|---:|---|---|")
     for r in rows[:40]:
