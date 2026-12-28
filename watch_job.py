@@ -31,7 +31,12 @@ def emit(md):
         open(p, "a", encoding="utf-8").write(md + "\n")
 
 
+TG_ENABLED = False  # per user: Telegram only for real vulnerabilities
+
+
 def send_tg(text):
+    if not TG_ENABLED:
+        return
     tok = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat = os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat:
