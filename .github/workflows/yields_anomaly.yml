@@ -1,0 +1,27 @@
+name: yields_anomaly
+on:
+  schedule:
+    - cron: "*/20 * * * *"      # every 20 min
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yields_anomaly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        mode: [high_apy, big_tvl]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python yields_ci.py --mode ${{ matrix.mode }} --min-tvl 1000000 --min-apy 100 --top 30
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
