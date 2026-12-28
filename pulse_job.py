@@ -80,7 +80,7 @@ def pools(net, min_reserve, top):
     summary("\n".join(md))
     big = [r for r in rows if r["reserve_usd"] >= 1000000]
     if big:
-        send_tg("📋 عقد بانتظار التدقيق — تجمّع جديد ضخم على %s: %s" % (net, " · ".join("%s ($%s)" % (r["name"], r["reserve_usd"]) for r in big[:5])))
+        send_tg("🔥 📋 عقد بانتظار التدقيق — تجمّع جديد ضخم على %s: %s" % (net, " · ".join("%s ($%s)" % (r["name"], r["reserve_usd"]) for r in big[:5])))
     return rows
 
 
@@ -105,7 +105,7 @@ def protocols(min_tvl, days, top):
     summary("\n".join(md))
     bigp = [r for r in rows if r["tvl"] >= 5000000]
     if bigp:
-        send_tg("📋 بروتوكول جديد بانتظار التدقيق: " + " · ".join("%s ($%s)" % (r["name"], r["tvl"]) for r in bigp[:5]))
+        send_tg("🔥 📋 بروتوكول جديد بانتظار التدقيق: " + " · ".join("%s ($%s)" % (r["name"], r["tvl"]) for r in bigp[:5]))
     return rows
 
 

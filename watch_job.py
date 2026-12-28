@@ -96,7 +96,7 @@ def depeg():
     emit("\n".join(md))
     big = [(sym, p) for d, k, sym, p in rows if d > 0.05]
     if big:
-        send_tg("🚨 انحراف حاد لعملة مستقرة: " + " · ".join("%s %.5f" % (s, p) for s, p in big[:5]))
+        send_tg("🔥 🚨 انحراف حاد لعملة مستقرة: " + " · ".join("%s %.5f" % (s, p) for s, p in big[:5]))
 
 
 def watchlist():
