@@ -9,3 +9,5 @@
 [2026-12-28T12:29:01Z] ok arb run 52293681793 (success)
 [2026-12-28T12:29:02Z] FAILURE newpools run 52293675327 :: newpools (polygon)	Run python newpool_ci.py --chain polygon --blocks 400	2026-12-28T12:20:45.4570635Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^ | newpools (polygon)	Run python newpool_ci.py --chain polygo
 [2026-12-28T12:29:02Z] ok pulse run 52290469185 (success)
+[2026-12-28T12:29:04Z] FAILURE pulse run 52290248983 :: pools (optimism)	Run python remote_ci/pulse_job.py --network optimism --min-reserve 50000 --top 8	2026-12-28T11:59:34.9931934Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib | pools (o
+[2026-12-28T12:31:05Z] ok newpools run 52295146663 (success)

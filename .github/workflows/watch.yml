@@ -1,0 +1,20 @@
+name: watch
+on:
+  schedule:
+    - cron: "*/15 * * * *"      # every 15 min
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [depeg, watchlist]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python watch_job.py ${{ matrix.task }}
