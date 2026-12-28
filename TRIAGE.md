@@ -1,5 +1,5 @@
 # TRIAGE — عقد/بروتوكولات بانتظار التدقيق
-Generated: 2026-12-28T15:00:43Z
+Generated: 2026-12-28T15:30:45Z
 
 | # | kind | chain | name | value$ | address |
 |---|---|---|---|---:|---|
@@ -21,6 +21,9 @@ Generated: 2026-12-28T15:00:43Z
 | 16 | new_pool | base | MAGMA / WETH 0.3% | 1263225.5 | `0xb8131513cdec84d9ab68be3692644271d410106d` |
 | 17 | new_pool | base | USSF / WETH | 1230828.31 | `0x94fe93bb96735aa093fdcf712562a7b0ca27af6866ae1b6d2ab703ae8d8c49dc` |
 | 18 | new_pool | base | USFS / WETH | 1230429.13 | `0x5fa0989e66be2b7c894df17725667c0f9230b8673bb19d63edb132304687eb92` |
-| 19 | new_pool | base | USDTBEP20 / USDC 0.01% | 996977.02 | `0x0c1da5894122631f5c69b6ff81e6e426b106af10bac4b7ae3748883d8a131c96` |
-| 20 | new_pool | eth | MEOWZILLA / WETH 0.3% | 647039.25 | `0x3e1c82befb06e768bd1fe2c7bf4d2c7bffd085f9` |
-| 21 | new_pool | eth | PUNCH / WETH 0.3% | 307383.53 | `0x255d51f5cb59daefa4df9cb6e71365255f48683c` |
+| 19 | new_pool | base | USDTBEP20 / USDC 0.01% | 1005544.72 | `0xd3cee84a14d555bcf4c092ade5ba4b5c1afde45dcb620c86893924316705a404` |
+| 20 | new_pool | base | BEP20 / USDC 0.01% | 1004847.88 | `0x0b7ab3dfb755a66f57366d2cf78528b98d86c059ba0cbe229f8bb4875352fd29` |
+| 21 | new_pool | base | BEP20 / USDC 0.01% | 1003522.6 | `0x4eeb101353064ea2396c0ecbc15cbcabf55ce89c82d5e81f8059d783f871761d` |
+| 22 | new_pool | base | USDTBEP20 / USDC 0.01% | 996977.02 | `0x0c1da5894122631f5c69b6ff81e6e426b106af10bac4b7ae3748883d8a131c96` |
+| 23 | new_pool | eth | MEOWZILLA / WETH 0.3% | 647039.25 | `0x3e1c82befb06e768bd1fe2c7bf4d2c7bffd085f9` |
+| 24 | new_pool | eth | PUNCH / WETH 0.3% | 307383.53 | `0x255d51f5cb59daefa4df9cb6e71365255f48683c` |

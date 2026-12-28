@@ -31,7 +31,7 @@ def emit(md):
         open(p, "a", encoding="utf-8").write(md + "\n")
 
 
-TG_ENABLED = False  # per user: Telegram only for real vulnerabilities
+TG_ENABLED = True  # restored: full visibility feed
 
 
 def send_tg(text):

@@ -39,7 +39,7 @@ def get(url, timeout=30):
     raise last
 
 
-TG_ENABLED = False  # per user: Telegram only for real vulnerabilities
+TG_ENABLED = True  # restored: full visibility feed (user wants everything in front of him)
 
 
 def send_tg(text):
