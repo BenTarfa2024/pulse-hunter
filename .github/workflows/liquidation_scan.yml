@@ -1,7 +1,7 @@
 name: liquidation_scan
 on:
   schedule:
-    - cron: "*/20 * * * *"      # every 20 min
+    - cron: "*/10 * * * *"      # every 20 min
   workflow_dispatch:
 
 permissions:

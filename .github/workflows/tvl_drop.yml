@@ -1,7 +1,7 @@
 name: tvl_drop
 on:
   schedule:
-    - cron: "*/15 * * * *"      # every 15 min
+    - cron: "*/5 * * * *"      # every 15 min
   workflow_dispatch:
 
 permissions:

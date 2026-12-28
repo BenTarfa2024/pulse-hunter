@@ -1,7 +1,7 @@
 name: sourcify_new
 on:
   schedule:
-    - cron: "*/20 * * * *"      # every 20 min
+    - cron: "*/5 * * * *"      # every 20 min
   workflow_dispatch:
 
 permissions:
